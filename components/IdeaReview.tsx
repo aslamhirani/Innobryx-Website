@@ -1,7 +1,7 @@
 import React from 'react';
 
-// Set this to 'https://ideas.innobryx.com' once the review site is live. The sign-in button then appears.
-const REVIEW_SITE_URL: string = '';
+// The review tool runs on the same site. This works only on the Google Cloud server, not on GitHub Pages.
+const REVIEW_SITE_URL: string = '/ideas/';
 
 const REQUEST_LINK = 'mailto:sales@innobryx.com?subject=Idea%20review%20request';
 

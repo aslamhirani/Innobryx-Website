@@ -17,6 +17,7 @@ const Header: React.FC = () => {
 
   const navLinks = [
     { href: '#services', label: 'Services' },
+    { href: '#idea-review', label: 'Idea Review' },
     { href: '#about', label: 'About Us' },
     { href: '#success-stories', label: 'Success Stories' },
     { href: '#contact', label: 'Contact' },

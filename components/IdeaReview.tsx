@@ -1,22 +1,19 @@
 import React from 'react';
 
-// The review tool runs on the same site. This works only on the Google Cloud server, not on GitHub Pages.
-const REVIEW_SITE_URL: string = '/ideas/';
-
 const REQUEST_LINK = 'mailto:sales@innobryx.com?subject=Idea%20review%20request';
 
 const steps = [
   {
     title: 'Share the idea',
-    description: 'Describe it in a few sentences, or send a deck or document. We ask about the customer, the market and the evidence you have so far.',
+    description: 'Answer a few questions about the customer, the market and the proof you have so far. There is no login.',
   },
   {
     title: 'See the gaps',
-    description: 'An AI expert panel, guided by our coaching frameworks, reviews desirability, viability and feasibility. It lists strengths, gaps, competitors, partners and funding needs.',
+    description: 'See an instant score for desirability, viability and feasibility, with your biggest gaps. Ask for the full review to add competitors, partners and funding.',
   },
   {
     title: 'Test before you build',
-    description: 'You get the questions that matter most and low-cost pretotype tests with clear pass and fail marks. The final decision is always yours.',
+    description: 'Get the first low-cost pretotype test to run, with clear pass and fail marks. The final decision is always yours.',
   },
 ];
 
@@ -48,22 +45,14 @@ const IdeaReview: React.FC = () => {
             </ol>
             <div className="flex flex-wrap items-center gap-4">
               <a
-                href={REQUEST_LINK}
+                href="/idea-review/"
                 className="bg-indigo-600 text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-indigo-700 transition-colors"
               >
-                Request an idea review
+                Check your idea free
               </a>
-              {REVIEW_SITE_URL && (
-                <a
-                  href={REVIEW_SITE_URL}
-                  className="border border-slate-400 text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-slate-800 transition-colors"
-                >
-                  Client sign in
-                </a>
-              )}
             </div>
             <p className="text-slate-400 mt-4">
-              Or email <a href={REQUEST_LINK} className="underline hover:text-white">sales@innobryx.com</a>
+              For a full review, email <a href={REQUEST_LINK} className="underline hover:text-white">sales@innobryx.com</a>
             </p>
           </div>
 

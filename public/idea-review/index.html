@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free startup idea check | Innobryx Consulting</title>
+<meta name="description" content="Answer a few questions about your startup idea and see an instant score, the gaps to close and the first test to run. No login.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#0f172a;font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:700;text-wrap:balance}h1{font-size:clamp(32px,5vw,48px);font-weight:800}h2{font-size:28px}h3{font-size:19px}p{margin:0}
+a{color:#4338ca}.wrap{max-width:960px;margin:auto;padding-inline:max(4vw,20px)}.soft{color:#475569}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:16px}header a{text-decoration:none}header a:first-child{color:#4f46e5;font-weight:700;font-size:20px}
+.hero{background:#0f172a;color:#fff;padding:clamp(40px,7vw,80px) 0;text-align:center}.hero p{color:#cbd5e1;font-size:18px;max-width:60ch;margin:16px auto 0}
+section{padding-block:36px;border-bottom:1px solid #e2e8f0}section>p{margin:6px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}.full{grid-column:1/-1}@media(max-width:680px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{font-weight:600;display:flex;flex-direction:column}label span{font-weight:400;color:#475569;font-size:15px}label>:last-child{margin-top:auto}
+input,select,textarea{font:inherit;font-weight:400;width:100%;min-height:46px;padding:10px 12px;border:1px solid #64748b;border-radius:6px;background:#fff;color:inherit}label>:is(input,select,textarea){margin-top:8px}textarea{resize:vertical}
+button,.btn{font:inherit;font-weight:700;min-height:48px;padding:10px 28px;border-radius:99px;border:1px solid #4f46e5;background:#4f46e5;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}button:hover,.btn:hover{background:#4338ca}
+.alt{background:#fff;color:#0f172a;border-color:#64748b}.alt:hover{background:#f1f5f9}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+:focus-visible{outline:3px solid #818cf8;outline-offset:2px}
+#out section{border:0;padding-block:26px}.top{background:#f1f5f9;border-radius:10px;padding:clamp(20px,4vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}@media(max-width:680px){.top{grid-template-columns:minmax(0,1fr)}}
+.verdict{font-size:clamp(28px,4.4vw,40px);font-weight:800;line-height:1.1;margin:4px 0 12px}.score b{font-size:44px;line-height:1}.bar{margin-top:12px}.bar div:first-child{display:flex;justify-content:space-between;font-weight:500}.track{height:12px;background:#dbe2ea;border-radius:9px;overflow:hidden}.track i{display:block;height:100%;background:#4f46e5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ol,ul{padding-left:22px;margin:12px 0 0}li{margin-bottom:10px}dl{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 18px;margin:14px 0 0}dt{color:#475569}dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:10px}}
+.cta{background:#0f172a;color:#fff;border-radius:10px;padding:clamp(20px,4vw,36px);margin-block:16px 48px}.cta p{color:#cbd5e1;margin:10px 0 18px}.cta a:not(.btn){color:#fff}
+footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:28px 20px}footer a{color:#fff}[hidden]{display:none!important}
+@media print{.cta{background:none;color:#0f172a;padding:0}.cta p,.cta a:not(.btn){color:#0f172a}.cta p:last-child{display:none}header,.hero,form,.noprint,footer{display:none!important}body{font-size:11pt}.top{border:1px solid #94a3b8}section,.bar,li{break-inside:avoid}.track{border:1px solid #94a3b8}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/">Innobryx Consulting</a><a href="/#contact">Contact</a></div></header>
+<div class="hero"><div class="wrap"><h1>Check your startup idea before you build it</h1><p>Answer these questions to see your score, your biggest gaps and the first test to run. It's free, with no login.</p></div></div>
+<main class="wrap">
+<form id="f">
+  <p class="soft" style="padding-top:24px">Your answers stay in this browser until you choose to email them.</p>
+  <div id="qs"></div>
+  <div class="row" style="padding-block:28px 48px"><button>See my results</button><button type="button" class="alt" id="clear">Clear answers</button></div>
+</form>
+<div id="out" tabindex="-1" hidden></div>
+</main>
+<footer><a href="/">Innobryx Consulting</a><br>sales@innobryx.com</footer>
+<script>
+{
+const $ = (i) => document.getElementById(i), esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Weights and limits match the full review. Limits are starting values: weak proof holds the score down.
+const DIMS = [['d', 'Desirability', 30], ['v', 'Viability', 25], ['f', 'Feasibility', 20], ['m', 'Market', 15], ['s', 'Survivability', 10]];
+const CAP = { d: [35, 45, 60, 75, 90, 100], v: [40, 50, 60, 75, 90, 100] };
+const T = (id, label, hint, o = {}) => ({ id, label, hint, kind: 'text', ...o });
+// Each option: [what people see, points, the gap it reveals, the question to answer next]
+const Q = (id, dim, label, opts) => ({ id, dim, label, opts, max: Math.max(...opts.map((o) => o[1])) });
+const PARTS = [
+  ['The idea', 'A few sentences is enough. Leave out anything secret.', [
+    T('name', 'Idea name', '', { req: 1 }), T('geo', 'Where are your first customers?', '', { req: 1 }),
+    T('idea', 'What is it?', 'What it does and how it helps', { area: 1, req: 1 }),
+    T('who', 'Who is the customer?', 'One specific group, such as "owners of small clinics in Pune"', { req: 1, full: 1 }),
+    T('payer', 'Who pays?', 'It may not be the person who uses it'),
+    { id: 'model', label: 'Who do you sell to?', opts: [['Businesses'], ['Consumers'], ['A non-profit or public cause']] }]],
+  ['The problem', 'What people do counts more than what they say.', [
+    Q('demand', 'd', 'What proof do you have that people want this?', [['No evidence yet', 0], ['Opinions, surveys or desk research', 1], ['Interviews about what people really did', 2], ['People signed up or used a test version', 3], ['People paid a deposit or signed up to a paid pilot', 4], ['Customers pay again and again', 5]]),
+    Q('met', 'd', 'How many possible customers have you interviewed?', [['None', 0, 'You have not spoken to any customers.', 'What did ten customers do the last time they had this problem?'], ['1 to 4', 8, 'You have spoken to very few customers, so patterns could be chance.', 'Do ten more customers describe the same problem without being prompted?'], ['5 to 19', 18], ['20 or more', 25]]),
+    Q('freq', 'd', 'How often does the problem happen?', [["I don't know", 0, 'You do not know how often the problem happens.', 'When did each customer last face this problem, and the time before that?'], ['Rarely', 8, 'A rare problem is hard to build a habit or a business around.', 'Is each case costly enough that people would pay even though it is rare?'], ['Monthly', 20], ['Weekly or daily', 30]]),
+    Q('cope', 'd', 'How do people handle it today?', [["I don't know", 0, 'You do not know how people cope today.', 'What do customers use now, and what does it cost them in time and money?'], ['They live with it', 10, 'People live with the problem, which may mean it is not painful enough.', 'What would make someone act now instead of living with it?'], ['A free workaround', 25], ['They already pay for something', 45]])]],
+  ['The money', 'Wanting something and paying for it are different questions.', [
+    Q('pay', 'v', 'What proof do you have that people will pay?', [['No evidence yet', 0], ['People said they would pay', 1], ['We discussed a real price with buyers', 2], ['Buyers acted on a real price', 3], ['We have deposits or a paid pilot', 4], ['Customers pay again and again', 5]]),
+    Q('price', 'v', 'How did you choose your price?', [['No price yet', 0, 'There is no price yet.', 'What do customers pay today to solve this, and what would make yours worth more?'], ['My own estimate', 12, 'The price is your own estimate.', 'At what price did real buyers hesitate, and at what price did they refuse?'], ['From what people pay for alternatives', 28], ['Tested with real buyers', 45]]),
+    Q('margin', 'v', 'Does each sale earn more than it costs to deliver?', [["I don't know", 0, 'You do not know if each sale makes money.', 'What does it cost to serve one customer from start to finish?'], ['No', 0, 'Each sale loses money.', 'What would have to change for one sale to make a profit?'], ['Probably, not measured', 28, 'Your profit per sale is a guess.', 'What did it really cost to serve your last few customers?'], ['Yes, measured', 55]])]],
+  ['The market', 'Numbers are optional. Use counts of customers, not a report\'s headline figure.', [
+    Q('comp', 'm', 'What do you know about competitors?', [["I haven't looked", 0, 'You have not checked competitors.', 'Which three options would a customer compare you with, including doing nothing?'], ['There are none', 5, 'You see no competitors. People usually solve the problem some other way, or do not care enough.', 'Who tried this before, and why did they stop?'], ['I know some', 30, 'You have not shown why customers would choose you.', 'What can customers get from you that they cannot get from the three closest options?'], ['I know them and why customers would switch', 60]]),
+    Q('now', 'm', 'Why is now the right time?', [["I'm not sure", 0, 'There is no clear reason why this works now.', 'What changed in the last three years that makes this possible or needed?'], ['Habits or demand are changing', 20], ['New technology, rule or cost makes it possible', 20]]),
+    T('n1', 'How many such customers exist?', 'In your region', { num: 1 }), T('n2', 'What share could you serve?', 'Percent', { num: 1, pct: 1 }), T('n3', 'What share of those could you win in three years?', 'Percent you win, not percent lost to competitors', { num: 1, pct: 1 }), T('n4', 'Income from one customer in a year', 'In your own currency', { num: 1 })]],
+  ['Building it', 'How ready you are, and what could stop you.', [
+    Q('team', 'f', 'What experience does the team have?', [['None in this field yet', 5, 'Nobody on the team knows this field from the inside.', 'Who with experience in this industry will join or advise you?'], ['We know the industry or can build it, not both', 22, 'The team is missing either industry knowledge or the skills to build.', 'Who will fill the missing half, and how will you attract them?'], ['We know the industry and can build it', 40]]),
+    Q('build', 'f', 'Could you deliver a first version?', [['It needs something not yet proven', 5, 'The idea depends on something not yet proven to work.', 'What is the smallest experiment that shows the hard part works?'], ['Yes, with hires or money', 22], ['Yes, by hand or with existing tools', 40]]),
+    Q('rules', 'f', 'Do you need licences or approvals?', [["I don't know", 0, 'You have not checked licences or regulations.', 'Which licence, approval or data rule applies in your region?'], ['Yes, and we have a plan', 15], ['No, we checked', 20]]),
+    Q('copy', 's', 'What would stop a larger company copying it?', [['Nothing yet', 5, 'Nothing stops a larger company copying this.', 'What will be harder to copy after your first 100 customers?'], ['Being first or faster', 20, 'Being first is rarely enough protection.', 'What will be harder to copy after your first 100 customers?'], ['Contracts, unique data, community or patents', 60]]),
+    Q('dep', 's', 'Do you rely on one partner, supplier or platform?', [['Yes, completely', 8, 'One partner, supplier or platform could stop the business.', 'What is your plan if that partner changes its price or says no?'], ['Partly', 25], ['No', 40]])]],
+];
+const ALL = PARTS.flatMap((p) => p[2]), SCORED = ALL.filter((q) => q.dim);
+$('qs').innerHTML = PARTS.map(([t, h, qs]) => `<section><h2>${t}</h2><p class="soft">${h}</p><div class="grid">${qs.map((q) => `<label class="${q.area || q.full ? 'full' : ''}">${esc(q.label)}${q.hint ? `<span>${esc(q.hint)}</span>` : ''}${q.opts ? `<select id="${q.id}" required><option value="">Choose one</option>${q.opts.map((o, i) => `<option value="${i}">${esc(o[0])}</option>`).join('')}</select>` : q.area ? `<textarea id="${q.id}" rows="4" maxlength="1500" required></textarea>` : `<input id="${q.id}" maxlength="200" ${q.num ? `type="number" min="0" step="any" ${q.pct ? 'max="100"' : ''}` : ''} ${q.req ? 'required' : ''}>`}</label>`).join('')}</div></section>`).join('');
+const KEY = 'innobryx-idea-check', read = () => Object.fromEntries(ALL.map((q) => [q.id, $(q.id).value.trim()]));
+try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const q of ALL) if (s[q.id]) $(q.id).value = s[q.id]; } catch (e) { /* starts empty */ }
+$('f').addEventListener('input', () => { try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) { /* not kept */ } });
+$('clear').onclick = () => { $('f').reset(); try { localStorage.removeItem(KEY); } catch (e) { /* fine */ } scrollTo(0, 0); };
+
+function assess(a) {
+  const pick = (q) => q.opts[+a[q.id]], dl = +a.demand, pl = +a.pay, lim = { d: dl, v: pl };
+  const dims = DIMS.map(([k, name, w]) => {
+    const qs = SCORED.filter((q) => q.dim === k && q.id !== 'demand' && q.id !== 'pay'), raw = Math.round(qs.reduce((s, q) => s + pick(q)[1], 0) / qs.reduce((s, q) => s + q.max, 0) * 100);
+    const cap = CAP[k] ? CAP[k][lim[k]] : 100; return { k, name, w, raw, score: Math.min(raw, cap), capped: raw > cap };
+  });
+  const total = Math.round(dims.reduce((s, d) => s + d.score * d.w, 0) / 100);
+  const gaps = SCORED.filter((q) => pick(q)[2]).map((q) => { const d = dims.find((x) => x.k === q.dim), all = SCORED.filter((x) => x.dim === q.dim && x.id !== 'demand' && x.id !== 'pay').reduce((s, x) => s + x.max, 0); return { t: pick(q)[2], ask: pick(q)[3], n: (q.max - pick(q)[1]) / all * d.w }; }).sort((x, y) => y.n - x.n);
+  if (pl < 3) gaps.unshift({ t: 'Nobody has yet acted on a real price.', ask: 'Who will pay a deposit or sign a paid trial, and at what price?' });
+  if (dl < 3) gaps.unshift({ t: 'You have not yet seen people act on this idea.', ask: 'What will people give up, in time, details or money, to get this?' });
+  const loses = pick(ALL.find((q) => q.id === 'margin'))[0] === 'No';
+  const v = loses ? ['Fix the numbers first', 'Each sale loses money, so more customers would make things worse.'] : total < 30 ? ['Rethink before you spend', 'Too much is unknown to justify building. Start with customer interviews.'] : dl < 3 ? ['Test demand first', 'The idea may be good, but nobody has acted on it yet. Run a small test before you build.'] : pl < 3 ? ['Test payment first', 'People show interest. Now find out if they will pay.'] : total < 65 ? ['Promising, with gaps', 'You have real proof. Close the gaps below before you spend more.'] : ['Ready for a bigger test', 'Your proof is strong for this stage. Test whether it holds with more customers.'];
+  const b2b = a.model === '0', who = a.who.replace(/[.\s]+$/, '');
+  const test = total < 30 && dl < 2 ? { name: 'Problem interviews', x: `At least 6 of 10 ${who} will describe this problem without being prompted`, how: 'Ask about the last time it happened, what they did and what it cost. Do not mention your idea until the end.', pass: '6 or more describe it, and at least 3 already spend time or money on it', fail: 'Fewer than 3 describe it' }
+    : dl < 3 ? (b2b ? { name: 'Commitment test', x: `At least 3 of 10 ${who} will give a second meeting and share how they work today`, how: 'Send a one-page offer. Ask for a follow-up with the person who holds the budget, and for real numbers.', pass: '3 or more give time and real information', fail: 'People are polite but give nothing' } : { name: 'Landing page test', x: `At least 5% of 300 ${who} who see the offer will leave their phone number or email`, how: 'Make one page with a clear promise and price. Bring in visitors with a small local ad or a community post. Tell people straight after they sign up that it is not available yet.', pass: '15 or more sign up', fail: 'Fewer than 6 sign up' })
+    : pl < 3 ? (b2b ? { name: 'Paid pilot', x: `At least 2 of 10 ${who} will sign a small paid trial`, how: 'Offer a short trial at a real price that covers your cost. Ask for a signature, not an opinion.', pass: '2 or more sign and pay', fail: 'None sign, or they agree only if it is free' } : { name: 'Refundable deposit', x: `At least 3% of 300 ${who} who see the offer will pay a small refundable deposit`, how: 'Show the real price and take a small deposit. Refund it and explain that the service is being tested.', pass: '9 or more pay', fail: 'Fewer than 3 pay' })
+    : { name: 'Do it by hand', x: `At least 8 of 10 ${who} will come back and pay again`, how: 'Deliver the service manually to ten customers. Record your time, your cost and who returns.', pass: '8 or more pay again at a price above your cost', fail: 'Fewer than 5 return' };
+  const n = ['n1', 'n2', 'n3', 'n4'].map((k) => (a[k] === '' ? null : +a[k])), sam = n[0] === null || n[1] === null ? null : n[0] * n[1] / 100, som = sam === null || n[2] === null ? null : sam * n[2] / 100;
+  return { dims, total, gaps: gaps.slice(0, 7), v, test, size: { all: n[0], sam, som, income: som === null || n[3] === null ? null : som * n[3] } };
+}
+function show(a) {
+  const r = assess(a), num = (x) => x === null ? 'Not given' : Math.round(x).toLocaleString();
+  const mail = `Idea: ${a.name}\nRegion: ${a.geo}\nCustomer: ${a.who}\nPayer: ${a.payer || 'Not given'}\nWhat it is: ${a.idea.slice(0, 700)}${a.idea.length > 700 ? '...' : ''}\n\nInstant check: ${r.total} out of 100, "${r.v[0]}"\n${r.dims.map((d) => `${d.name} ${d.score}`).join(', ')}\n\n${SCORED.map((q) => `${q.label} ${q.opts[+a[q.id]][0]}`).join('\n')}\n\nMy name:\nMy phone (optional):\n`;
+  $('out').innerHTML = `<section><p class="soft">${esc(a.name)}, ${esc(a.geo)}. ${new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+    <div class="top" style="margin-top:12px"><div><p>Instant result</p><p class="verdict">${r.v[0]}</p><p>${r.v[1]}</p></div><div><p class="score"><b>${r.total}</b> out of 100</p>${r.dims.map((d) => `<div class="bar"><div><span>${d.name}</span><span>${d.score}</span></div><div class="track"><i style="width:${d.score}%"></i></div></div>`).join('')}</div></div>
+    ${r.dims.some((d) => d.capped) ? `<p class="soft" style="margin-top:12px">${r.dims.filter((d) => d.capped).map((d) => d.name).join(' and ')} would score higher with stronger proof.</p>` : ''}</section>
+    <div class="row noprint"><button id="pdf">Save as PDF</button><button class="alt" id="edit">Change answers</button></div>
+    ${r.gaps.length ? `<section><h2>Your biggest gaps, and what to find out</h2><ol>${r.gaps.map((g) => `<li><b>${g.t}</b><br>${g.ask}</li>`).join('')}</ol></section>` : ''}
+    <section><h2>Run this test first: ${r.test.name.toLowerCase()}</h2><dl><dt>What you expect</dt><dd>${esc(r.test.x)}.</dd><dt>How</dt><dd>${r.test.how}</dd><dt>Pass</dt><dd>${r.test.pass}</dd><dt>Stop or rethink</dt><dd>${r.test.fail}</dd></dl><p class="soft" style="margin-top:12px">These pass marks are starting points. Adjust them to what your business needs to break even.</p></section>
+    ${r.size.all !== null ? `<section><h2>Your market, from your own numbers</h2><dl><dt>Everyone</dt><dd>${num(r.size.all)} customers</dd><dt>You could serve</dt><dd>${num(r.size.sam)}</dd><dt>You could win</dt><dd>${num(r.size.som)}</dd><dt>Yearly income then</dt><dd>${num(r.size.income)}</dd></dl></section>` : ''}
+    <section><h2>Your idea</h2><dl><dt>What it is</dt><dd>${esc(a.idea)}</dd><dt>Customer</dt><dd>${esc(a.who)}</dd><dt>Payer</dt><dd>${esc(a.payer) || 'Not given'}</dd></dl></section>
+    <p class="soft">This check uses fixed rules and your own answers. It doesn't research your market or check facts.</p>
+    <div class="cta"><h2>Want the full review?</h2><p>We research your market and competitors and look at pricing, partners and funding. Our advisers use AI tools, including Claude, to prepare it. Email <a href="mailto:sales@innobryx.com">sales@innobryx.com</a>.</p><div class="row noprint"><a class="btn" id="mail">Email my details to Innobryx</a><button class="alt" id="copy">Copy my details</button></div><p style="margin-bottom:0">The button opens your email app. You can attach your deck before sending. If nothing opens, copy your details and send them to <a href="mailto:sales@innobryx.com">sales@innobryx.com</a>.</p></div>`;
+  $('mail').href = 'mailto:sales@innobryx.com?subject=' + encodeURIComponent('Idea review request: ' + a.name) + '&body=' + encodeURIComponent(mail.replace(/\n/g, '\r\n'));
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText(mail); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Copy failed. Use Save as PDF'; } };
+  $('pdf').onclick = () => { const t = document.title; document.title = a.name + ' idea check'; print(); document.title = t; };
+  $('edit').onclick = () => { $('out').hidden = true; $('f').hidden = false; scrollTo(0, 0); };
+  $('f').hidden = true; $('out').hidden = false; scrollTo(0, $('out').offsetTop - 12); $('out').focus({ preventScroll: true });
+}
+$('f').addEventListener('submit', (e) => { e.preventDefault(); show(read()); });
+window.assess = assess;
+}
+</script>
+</body>
+</html>
